@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:proplinq/core/constants/app_colors.dart';
 import 'package:proplinq/core/constants/api_constants.dart';
 import 'package:proplinq/core/widgets/google_map_widget.dart';
+import 'package:proplinq/core/widgets/property_video_player.dart';
 import 'package:proplinq/core/services/bookings_cache_service.dart';
 import 'package:share_plus/share_plus.dart';
 import 'virtual_tour_360_view.dart';
@@ -2979,57 +2980,7 @@ If you don't have the app, the link will open in your browser where you can down
                           const SizedBox(height: 20),
                           
                           // Video player
-                          Container(
-                            height: 200,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              color: Colors.black,
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(16),
-                              child: Stack(
-                                children: [
-                                  // Video thumbnail/placeholder
-                                  Container(
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    color: Colors.grey[900],
-                                    child: const Center(
-                                      child: Icon(
-                                        Icons.play_circle_filled,
-                                        color: Colors.white,
-                                        size: 60,
-                                      ),
-                                    ),
-                                  ),
-                                  
-                                  // Video URL overlay (for debugging)
-                                  Positioned(
-                                    bottom: 8,
-                                    left: 8,
-                                    right: 8,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        color: Colors.black.withValues(alpha: 0.7),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: Text(
-                                        'Video Available',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          PropertyVideoPlayer(videoUrl: _getPropertyVideo()!),
                           
                           const SizedBox(height: 40),
                           ],
