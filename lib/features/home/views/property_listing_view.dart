@@ -2251,6 +2251,9 @@ class _PropertyListingViewState extends State<PropertyListingView> {
         for (int i = 0; i < _selectedImages.length; i++) {
           hotelFiles['images[$i]'] = _selectedImages[i];
         }
+        if (_selectedVideo != null) {
+          hotelFiles['video'] = _selectedVideo!;
+        }
 
         // Check if CSV was used for rooms
         if (_roomsCsvPath != null && _roomsCsvPath!.isNotEmpty) {
