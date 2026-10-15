@@ -97,7 +97,7 @@ class _PropertyVideoPlayerState extends State<PropertyVideoPlayer> {
                             ),
                             padding: const EdgeInsets.all(12),
                             child: const Icon(
-                              Icons.play_arrow_rounded,
+                              Icons.play_circle_filled,
                               color: Colors.white,
                               size: 36,
                             ),
