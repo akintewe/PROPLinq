@@ -244,11 +244,11 @@ class _SettingsViewState extends State<SettingsView> {
       child: Column(
         children: [
           Text(
-            _appVersion.isEmpty ? 'Loading version…' : 'Version $_appVersion',
+            _appVersion.isEmpty ? 'Loading version…' : 'Version $_appVersion ✅ PATCH TEST',
             style: const TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey,
+              fontWeight: FontWeight.w700,
+              color: Colors.red,
             ),
           ),
           if (_updater.isAvailable) ...[
