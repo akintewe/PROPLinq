@@ -395,7 +395,15 @@ class _LoginViewState extends State<LoginView> {
         leading: Padding(
           padding: const EdgeInsets.only(left: 24.0, top: 8.0, bottom: 8.0, right: 8.0),
           child: GestureDetector(
-            onTap: () => Navigator.of(context).pop(),
+            onTap: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (_) => const GuestHomeView()),
+                );
+              }
+            },
             child: SizedBox(
               width: 40,
               height: 40,

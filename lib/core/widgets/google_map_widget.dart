@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'dart:async';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:proplinq/features/home/views/map_directions_view.dart';
 
@@ -30,11 +29,8 @@ class GoogleMapWidget extends StatefulWidget {
 class _GoogleMapWidgetState extends State<GoogleMapWidget> {
   GoogleMapController? _mapController;
   Set<Marker> _markers = {};
-  bool _isMapReady = false;
   bool _hasError = false;
   bool _isInitializing = false;
-  bool _forceShowMap = false;
-  Timer? _timeoutTimer;
 
   // Default location (Lagos, Nigeria) if no coordinates provided
   static const double _defaultLatitude = 6.5244;
@@ -43,16 +39,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
   @override
   void initState() {
     super.initState();
-    
-    // Start timeout timer
-    _timeoutTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted && !_isMapReady) {
-        setState(() {
-          _forceShowMap = true;
-        });
-      }
-    });
-    
+
     // Delay initialization to ensure proper setup
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeMarkers();
@@ -364,9 +351,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: (_isMapReady && !_forceShowMap)
-            ? _buildGoogleMap(lat, lng)
-            : _buildStaticMap(lat, lng),
+        child: _buildGoogleMap(lat, lng),
       ),
     );
   }
@@ -384,7 +369,6 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
           if (mounted) {
             setState(() {
               _mapController = controller;
-              _isMapReady = true;
             });
           }
         },
@@ -737,7 +721,6 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
 
   @override
   void dispose() {
-    _timeoutTimer?.cancel();
     _mapController?.dispose();
     super.dispose();
   }
