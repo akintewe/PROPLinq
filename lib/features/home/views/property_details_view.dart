@@ -533,49 +533,17 @@ If you don't have the app, the link will open in your browser where you can down
     final kyc = user?['kyc'] as Map<String, dynamic>?;
     final kycStatus = kyc?['status']?.toString().toLowerCase();
 
-    // Debug logging
-    debugPrint('🔍 [VerificationBadge] Property ID: ${property['id']}');
-    debugPrint('🔍 [VerificationBadge] User data exists: ${user != null}');
-    debugPrint('🔍 [VerificationBadge] KYC data exists: ${kyc != null}');
-    debugPrint('🔍 [VerificationBadge] KYC status: $kycStatus');
-    debugPrint('🔍 [VerificationBadge] Full KYC data: $kyc');
-
-    IconData icon;
-    Color iconColor;
-    String text;
-    Color backgroundColor;
-    Color textColor;
-
-    switch (kycStatus) {
-      case 'verified':
-      case 'approved':
-        icon = Icons.verified;
-        iconColor = Colors.green;
-        text = 'Verified';
-        backgroundColor = const Color(0xFFE8F5E8);
-        textColor = const Color(0xFF2E7D32);
-        break;
-      case 'pending':
-        icon = Icons.pending;
-        iconColor = Colors.orange;
-        text = 'Pending';
-        backgroundColor = const Color(0xFFFFF3E0);
-        textColor = const Color(0xFFE65100);
-        break;
-      case 'rejected':
-        icon = Icons.cancel;
-        iconColor = Colors.red;
-        text = 'Rejected';
-        backgroundColor = const Color(0xFFFFEBEE);
-        textColor = const Color(0xFFC62828);
-        break;
-      default:
-        icon = Icons.pending;
-        iconColor = Colors.orange;
-        text = 'Unverified';
-        backgroundColor = const Color(0xFFFFF3E0);
-        textColor = const Color(0xFFE65100);
+    final isVerified = kycStatus == 'verified' || kycStatus == 'approved';
+    if (!isVerified) {
+      // Only verified hosts carry a badge; everyone else shows nothing.
+      return const SizedBox.shrink();
     }
+
+    const icon = Icons.verified;
+    const iconColor = Colors.green;
+    const text = 'Verified';
+    const backgroundColor = Color(0xFFE8F5E8);
+    const textColor = Color(0xFF2E7D32);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -612,44 +580,15 @@ If you don't have the app, the link will open in your browser where you can down
     final kyc = user?['kyc'] as Map<String, dynamic>?;
     final kycStatus = kyc?['status']?.toString().toLowerCase();
 
-    // Debug logging
-    debugPrint('🔍 [SmallVerificationBadge] Property ID: ${property['id']}');
-    debugPrint('🔍 [SmallVerificationBadge] KYC status: $kycStatus');
-
-    IconData icon;
-    Color iconColor;
-    String text;
-
-    debugPrint('🔍 [SmallVerificationBadge] About to enter switch with kycStatus: "$kycStatus"');
-    debugPrint('🔍 [SmallVerificationBadge] kycStatus == "approved": ${kycStatus == "approved"}');
-    debugPrint('🔍 [SmallVerificationBadge] kycStatus == "verified": ${kycStatus == "verified"}');
-
-    switch (kycStatus) {
-      case 'verified':
-      case 'approved':
-        icon = Icons.verified;
-        iconColor = Colors.green;
-        text = 'Verified';
-        debugPrint('✅ [SmallVerificationBadge] MATCHED verified/approved case!');
-        break;
-      case 'pending':
-        icon = Icons.pending;
-        iconColor = Colors.orange;
-        text = 'Pending';
-        debugPrint('⚠️ [SmallVerificationBadge] Matched pending case');
-        break;
-      case 'rejected':
-        icon = Icons.cancel;
-        iconColor = Colors.red;
-        text = 'Rejected';
-        debugPrint('❌ [SmallVerificationBadge] Matched rejected case');
-        break;
-      default:
-        icon = Icons.pending;
-        iconColor = Colors.orange;
-        text = 'Unverified';
-        debugPrint('🚫 [SmallVerificationBadge] Hit DEFAULT case - kycStatus was: "$kycStatus"');
+    final isVerified = kycStatus == 'verified' || kycStatus == 'approved';
+    if (!isVerified) {
+      // Only verified hosts carry a badge; everyone else shows nothing.
+      return const SizedBox.shrink();
     }
+
+    const icon = Icons.verified;
+    const iconColor = Colors.green;
+    const text = 'Verified';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

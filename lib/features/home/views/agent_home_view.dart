@@ -1414,7 +1414,7 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
                     MaterialPageRoute(builder: (_) => PropertyDetailsView(propertyData: {
                       'id': property.id,
                       'uuid': property.uuid,
-                      'badges': [property.user?.verificationStatus ?? 'Unverified'],
+                      'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
                       'title': property.title,
                       'location': property.location,
                       'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',
@@ -2068,7 +2068,7 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
                               MaterialPageRoute(builder: (_) => PropertyDetailsView(propertyData: {
                                 'id': property.id,
                                 'uuid': property.uuid,
-                                'badges': [property.user?.verificationStatus ?? 'Unverified'],
+                                'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
                                 'title': property.title,
                                 'location': property.location,
                                 'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',
@@ -2215,7 +2215,7 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
 
   Widget _buildVerificationBadge(PropertyModel property) {
     final user = property.user;
-    
+
     // Check if we should show "For Rent" or "For Sale"
     // Exclude shortlet and hotel from showing "For Rent" tag
     final categoryLower = property.category.toLowerCase();
@@ -2223,68 +2223,41 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
         property.type.toLowerCase() != 'hotel' &&
         property.type.toLowerCase() != 'shortlet';
     final forRentSaleText = categoryLower == 'for_rent' ? 'For Rent' : 'For Sale';
-    
-    IconData icon;
-    Color iconColor;
-    String text;
 
-    if (user == null) {
-      icon = Icons.pending;
-      iconColor = Colors.orange;
-      text = 'Unverified';
-    } else {
-      switch (user.verificationStatus) {
-        case 'Verified':
-          icon = Icons.verified;
-          iconColor = Colors.green;
-          text = 'Verified';
-          break;
-        case 'Pending':
-          icon = Icons.pending;
-          iconColor = Colors.orange;
-          text = 'Pending';
-          break;
-        case 'Rejected':
-          icon = Icons.cancel;
-          iconColor = Colors.red;
-          text = 'Rejected';
-          break;
-        default:
-          icon = Icons.pending;
-          iconColor = Colors.orange;
-          text = 'Unverified';
-      }
-    }
+    // Only verified hosts carry a badge; everyone else shows nothing.
+    final isVerified = user?.verificationStatus == 'Verified';
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: 14,
-                color: iconColor,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                text,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.black,
+        if (isVerified) ...[
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.verified,
+                  size: 14,
+                  color: Colors.green,
                 ),
-              ),
-            ],
+                SizedBox(width: 4),
+                Text(
+                  'Verified',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.black,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
         if (showForRentSale) ...[
           const SizedBox(width: 8),
           Container(
@@ -2323,7 +2296,7 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
           MaterialPageRoute(builder: (_) => PropertyDetailsView(propertyData: {
             'id': property.id,
             'uuid': property.uuid,
-            'badges': [property.user?.verificationStatus ?? 'Unverified'],
+            'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
             'title': property.title,
             'location': property.location,
             'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',
@@ -2652,7 +2625,7 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
             MaterialPageRoute(builder: (_) => PropertyDetailsView(propertyData: {
               'id': property.id,
               'uuid': property.uuid,
-              'badges': [property.user?.verificationStatus ?? 'Unverified'],
+              'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
               'title': property.title,
               'location': property.location,
               'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',
@@ -3436,7 +3409,7 @@ class _AgentHomeViewState extends State<AgentHomeView> with TickerProviderStateM
                               MaterialPageRoute(builder: (_) => PropertyDetailsView(propertyData: {
                                 'id': property.id,
                                 'uuid': property.uuid,
-                                'badges': [property.user?.verificationStatus ?? 'Unverified'],
+                                'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
                                 'title': property.title,
                                 'location': property.location,
                                 'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',

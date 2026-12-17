@@ -318,7 +318,7 @@ class _SearchBottomSheetState extends State<SearchBottomSheet> {
               propertyData: {
                 'id': property.id,
                 'uuid': property.uuid,
-                'badges': [property.user?.verificationStatus ?? 'Unverified'],
+                'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
                 'title': property.title,
                 'location': property.location,
                 'rating': '(5.0)',

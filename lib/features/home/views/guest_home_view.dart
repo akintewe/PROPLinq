@@ -328,7 +328,7 @@ class _GuestHomeViewState extends State<GuestHomeView> with TickerProviderStateM
     final data = <String, dynamic>{
       'id': property.id,
       'uuid': property.uuid,
-      'badges': [property.user?.verificationStatus ?? 'Unverified'],
+      'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
       'title': property.title,
       'location': property.location,
       'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',

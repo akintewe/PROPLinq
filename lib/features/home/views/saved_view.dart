@@ -490,7 +490,7 @@ class _SavedViewState extends State<SavedView> {
           MaterialPageRoute(builder: (_) => PropertyDetailsView(propertyData: {
             'id': property.id,
             'uuid': property.uuid,
-            'badges': [property.user?.verificationStatus ?? 'Unverified'],
+            'badges': property.user?.verificationStatus == 'Verified' ? ['Verified Agent'] : [],
             'title': property.title,
             'location': property.location,
             'average_rating': property.rawJson?['average_rating']?.toString() ?? '0.0',
@@ -561,7 +561,7 @@ class _SavedViewState extends State<SavedView> {
                     child: Stack(
                       children: [
                         // Verification badge
-                        if (property.user?.verificationStatus == 'verified')
+                        if (property.user?.verificationStatus == 'Verified')
                           Positioned(
                             top: 8,
                             left: 8,

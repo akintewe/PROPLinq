@@ -1960,6 +1960,11 @@ class _HotelPaymentViewState extends State<HotelPaymentView> {
 
         if (response.statusCode == 409) {
           _showUnavailableDatesDialog();
+        } else if (response.statusCode == 401 ||
+            (response.message?.toLowerCase().contains('unauthenticat') ?? false)) {
+          // Not actually logged in (regardless of how we got to this screen) -
+          // prompt sign-in instead of surfacing the raw auth error.
+          _showGuestLoginPrompt();
         } else {
           final rawMessage = response.message ?? 'Failed to create booking';
           print('❌ Booking failed: $rawMessage');
