@@ -281,24 +281,26 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> with TickerPr
   bool _checkIfPropertyBookedSync() {
     try {
       final property = widget.propertyData ?? _getDefaultProperty();
-      final propertyId = property['id']?.toString();
+      // hasBookedProperty matches against the booking's property UUID, not
+      // its numeric id - use uuid here or the check can never match.
+      final propertyUuid = property['uuid']?.toString() ?? property['id']?.toString();
       final propertyType = (property['type'] as String?)?.toLowerCase() ?? '';
-      
+
       // Only check for shortlets
       if (!propertyType.contains('shortlet')) {
         return false;
       }
-      
-      if (propertyId == null) {
+
+      if (propertyUuid == null) {
         return false;
       }
-      
+
       // Check cached bookings IMMEDIATELY (no async, no delay)
-      final hasBooked = _bookingsCacheService.hasBookedProperty(propertyId);
+      final hasBooked = _bookingsCacheService.hasBookedProperty(propertyUuid);
       
-      print(hasBooked 
-          ? '✅ [PropertyDetailsView] User has booked shortlet $propertyId (cached)'
-          : '🔒 [PropertyDetailsView] User has not booked shortlet $propertyId (cached)');
+      print(hasBooked
+          ? '✅ [PropertyDetailsView] User has booked shortlet $propertyUuid (cached)'
+          : '🔒 [PropertyDetailsView] User has not booked shortlet $propertyUuid (cached)');
       
       return hasBooked;
     } catch (e) {

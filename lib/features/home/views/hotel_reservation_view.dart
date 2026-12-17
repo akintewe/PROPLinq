@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:proplinq/core/services/api_service.dart';
 import 'package:proplinq/core/constants/api_constants.dart';
 import 'package:proplinq/core/widgets/payment_webview_dialog.dart';
+import 'package:proplinq/core/services/bookings_cache_service.dart';
 import 'package:add_2_calendar/add_2_calendar.dart';
+import 'dart:async';
 import 'dart:convert';
 import '../services/hotel_service.dart';
 import 'guest_home_view.dart';
@@ -2039,6 +2041,9 @@ class _HotelPaymentViewState extends State<HotelPaymentView> {
     );
 
     if (paid && mounted) {
+      // Refresh immediately so the property page's host-contact reveal
+      // doesn't wait out the cache's normal expiry window.
+      unawaited(BookingsCacheService().fetchAndCacheBookings(forceRefresh: true));
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (context) => HotelBookingSuccessView(
