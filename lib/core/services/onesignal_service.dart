@@ -16,16 +16,20 @@ class OneSignalService {
 
   /// Initialize OneSignal with your App ID
   /// Replace 'YOUR_ONESIGNAL_APP_ID' with your actual OneSignal App ID
+  ///
+  /// Deliberately does NOT request notification permission here. On iOS
+  /// the native permission dialog can only be shown once per install, so
+  /// asking for it this early (before the user has any context on what
+  /// the app even is) burns that one shot and depresses opt-in rates.
+  /// Permission is requested later, right after onboarding completes -
+  /// see [promptForPushNotifications] and its call site in OnboardingView.
   Future<void> initialize() async {
     try {
       print('🔔 [OneSignalService] Initializing OneSignal...');
-      
+
       // Initialize OneSignal with your App ID
       OneSignal.initialize('d8189f7d-4a8f-4543-bfb1-3d167b86d859');
-      
-      // Request permission for push notifications (iOS)
-      await OneSignal.Notifications.requestPermission(true);
-      
+
       // Set up notification handlers
       _setupNotificationHandlers();
       

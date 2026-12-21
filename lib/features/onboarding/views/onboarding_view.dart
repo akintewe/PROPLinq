@@ -5,6 +5,7 @@ import 'package:proplinq/core/constants/app_typography.dart';
 import '../../home/views/guest_home_view.dart';
 import '../../auth/views/login_view.dart';
 import '../../../core/services/storage_service.dart';
+import '../../../core/services/onesignal_service.dart';
 import '../../../core/widgets/gradient_button.dart';
 
 class OnboardingView extends StatefulWidget {
@@ -52,6 +53,12 @@ class _OnboardingViewState extends State<OnboardingView> {
   void _navigateToHome() {
     // Mark onboarding as seen then land on guest dashboard
     StorageService().markOnboardingSeen();
+
+    // Trigger the native push notification permission prompt right as
+    // onboarding completes - the one point every guest and host passes
+    // through, regardless of which account type they pick afterward.
+    OneSignalService().promptForPushNotifications();
+
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => const GuestHomeView()),
     );
